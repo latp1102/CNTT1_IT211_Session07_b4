@@ -10,12 +10,9 @@ import org.springframework.stereotype.Component;
 @Aspect
 @Component
 public class ExceptionLoggingAspect {
-    private static final Logger logger = LoggerFactory.getLogger(ExceptionLoggingAspect.class);
     @AfterThrowing(pointcut = "execution(* org.example.session07_bb4.service..*(..))", throwing = "ex")
     public void logException(JoinPoint joinPoint, Exception ex) {
-        logger.error("EXCEPTION tại method: {} | message: {}",
-                joinPoint.getSignature().toShortString(),
-                ex.getMessage(), ex
-        );
+        System.out.println("Exception in method: " + joinPoint.getSignature().toShortString() + " - " + ex.getMessage());
+        ex.printStackTrace();
     }
 }
