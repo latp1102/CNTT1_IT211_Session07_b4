@@ -1,0 +1,12 @@
+1.Vấn đề cần giải quyết
+Hệ thống cần đạt đồng thời 2 mục tiêu:
+1. Client nhận JSON lỗi chuẩn:
+   {
+     "status": 404,
+     "message": "Không tìm thấy"
+   }
+2.Nội bộ hệ thống:
+Ghi log lỗi chi tiết
+Không lộ StackTrace ra API
+Không làm bẩn tầng Service bằng try-catch
+Cần xử lý lỗi theo hướng Cross-Cutting Concern.
